@@ -11,7 +11,7 @@ How it works at a glance:
 - Detect moo by exact SHA-256 fingerprint
 - Quarantine or remove detected moo binaries (mutually exclusive options)
 - Decrypt a single file or all files under a directory (recursive)
-- Single merged CLI (`guardian.py`) with subcommands: `scan`, `decrypt-file`, `decrypt-dir`
+- Single merged CLI (`moo_guardian.py`) with subcommands: `scan`, `decrypt-file`, `decrypt-dir`
 
 ## Safety
 - Only test in lab folders with disposable files you created for this purpose.
@@ -21,47 +21,47 @@ How it works at a glance:
 
 Scan a directory (detect only):
 ```bash
-python guardian.py scan "."
+python moo_guardian.py scan "."
 ```
 
 Scan and quarantine detections:
 ```bash
-python guardian.py scan "." --quarantine --quarantine-dir "~/quarantine"
+python moo_guardian.py scan "." --quarantine --quarantine-dir "~/quarantine"
 ```
 
 Remove detections (destructive; use only on test copies):
 ```bash
-python guardian.py scan "." --remove
+python moo_guardian.py scan "." --remove
 ```
 
 Decrypt a single file in-place:
 ```bash
-python guardian.py decrypt-file path/to/file
+python moo_guardian.py decrypt-file path/to/file
 ```
 
 Decrypt all files under a directory in-place (CAUTION: only use on test dirs):
 ```bash
-python guardian.py decrypt-dir path/to/dir
+python moo_guardian.py decrypt-dir path/to/dir
 ```
 
 ### Recursive scan examples
 - Current folder (recursive):
 ```bash
-python guardian.py scan "."
+python moo_guardian.py scan "."
 ```
 - Specific folder (recursive):
 ```bash
-python guardian.py scan "C:\\Users\\hp\\Downloads"
+python moo_guardian.py scan "C:\\Users\\hp\\Downloads"
 ```
 - Whole drive (slow; recommend quarantine dir):
 ```bash
-python guardian.py scan "C:\\" --quarantine --quarantine-dir "$HOME/quarantine"
+python moo_guardian.py scan "C:\\" --quarantine --quarantine-dir "$HOME/quarantine"
 ```
 
 ### Batch decrypt
 Restore many files at once by decrypting a directory recursively:
 ```bash
-python guardian.py decrypt-dir ".\\test-files"
+python moo_guardian.py decrypt-dir ".\\test-files"
 ```
 
 ## Signatures and fingerprints
@@ -80,22 +80,5 @@ sha256sum ./moo
 ```
 Then edit `signatures.json` and set the `moo_sha256` value to the 64-character hash string.
 
-## Demo evidence
-<div align="center">
 
-### Screenshots
-
-<div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
-
-![Detection demo](detection.png)
-*Detect, Quarantine, Remove*
-
-![Moo Encrypted demo](decrypt.png)
-*sample.txt encrypted by moo*
-
-![Decrypt demo](decrypt1.png)
-*sample.txt decrypt by python guardian.py decrypt-file path/to/file*
-</div>
-
-</div>
 
